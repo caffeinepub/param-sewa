@@ -1,0 +1,88 @@
+{
+  "kind": "build_request",
+  "title": "Separate admin section for document verification + user data viewing with stronger admin access controls",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-22",
+      "text": "Create a dedicated Admin section in the frontend (an admin-only area under an `/admin` route namespace) that is visually and navigationally separated from the normal user experience and that contains the existing verification review tooling.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Make a admin section separately who verify users documents and see the data of users."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A top-level `/admin` landing page exists and clearly indicates it is an admin-only area.",
+        "Admin navigation is grouped under `/admin/*` routes (e.g. `/admin/verification` remains accessible from the Admin area).",
+        "Non-admin users who visit any `/admin/*` route see an English access-denied state and cannot interact with admin tools.",
+        "The global header does not show admin navigation unless the signed-in principal is an admin."
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Extend the Admin section to allow admins to view user data (at minimum: the user’s Principal, user profile if present, and verification status) from within the admin UI, using a lookup flow and/or a list flow.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "...verify users documents and see the data of users."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin UI provides a way to retrieve and display a user’s core data: Principal, profile name (if set), and verification status.",
+        "If the requested user does not exist or has no profile/verification data, the UI shows clear English empty-state messaging rather than crashing.",
+        "All admin user-data reads are authorized on the backend so that non-admin callers receive an explicit English error (trap) and no data is returned.",
+        "The existing Admin Verification Review screen continues to function and can optionally display the additional user data alongside verification details."
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Harden admin authentication/authorization so admin privileges are determined only by backend authorization (never by frontend state), and ensure all admin actions and sensitive reads (verification data, document access, user data endpoints) are protected end-to-end.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "High level security to login admin and users is required so that no one can breach the security."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Frontend treats admin status as advisory for UX only; backend authorization is the final authority for every admin capability (approve/reject, view verification data, view user data).",
+        "Any non-admin attempt to call admin-only backend methods results in a clear English unauthorized error message.",
+        "Admin routes in the frontend require the user to be signed in (Internet Identity) and then verify admin status before showing admin tooling.",
+        "Document images shown in the admin UI are only retrievable by authorized principals (admins; and, where applicable, the submitting user). If the current blob direct-URL approach would allow public access, replace it with an access-controlled fetch mechanism so unauthorized users cannot access document images by URL alone."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (shadcn components are read-only and must be composed).",
+    "Do not modify immutable paths listed in SYSTEM_CONTEXT (e.g., frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
+    "Backend must remain a single Motoko actor with all logic in backend/main.mo; add backend/migration.mo only if state shape must be upgraded."
+  ],
+  "nonGoals": [
+    "Adding third-party authentication providers or non-Internet-Identity login methods.",
+    "Implementing external KYC/verification services.",
+    "Adding real-time admin notifications or WebSocket-based updates."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

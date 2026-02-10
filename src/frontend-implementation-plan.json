@@ -1,0 +1,123 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Admin section separation, admin user-data viewing, and stronger admin route guarding (frontend-only)",
+  "requirements": [
+    {
+      "id": "REQ-22",
+      "summary": "Create a visually separated admin-only area under /admin with grouped admin navigation and guarded access.",
+      "acceptanceCriteria": [
+        "A top-level `/admin` landing page exists and clearly indicates it is an admin-only area.",
+        "Admin navigation is grouped under `/admin/*` routes (e.g. `/admin/verification` remains accessible from the Admin area).",
+        "Non-admin users who visit any `/admin/*` route see an English access-denied state and cannot interact with admin tools.",
+        "The global header does not show admin navigation unless the signed-in principal is an admin."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Refactor routing to introduce an /admin route group with a dedicated AdminLayout wrapper and child routes for /admin (landing), /admin/verification (existing tooling), and /admin/users; ensure these routes are wired into TanStack router and not orphaned."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Update admin navigation visibility/links so admin users see a single entry point into the admin area (e.g., link/button to /admin) and non-admins never see admin navigation; keep existing isCallerAdmin-based UX gating but route into the new admin namespace."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminLayout.tsx",
+          "operation": "create",
+          "description": "Add an admin-specific layout that is visually distinct from the main AppLayout (e.g., admin banner, grouped navigation, different page chrome) and hosts nested /admin/* content. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminNav.tsx",
+          "operation": "create",
+          "description": "Create admin navigation for /admin, /admin/verification, and /admin/users to keep admin tools grouped under the /admin namespace. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminRouteGuard.tsx",
+          "operation": "create",
+          "description": "Create a reusable guard wrapper for /admin/* screens that requires Internet Identity sign-in and then checks admin status via backend call (useIsCallerAdmin) before rendering admin tools; render an English access-denied state for non-admins. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/AccessDenied.tsx",
+          "operation": "create",
+          "description": "Add a shared, English access-denied UI component used by admin route guard and admin pages to prevent any interaction with admin tooling when unauthorized. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminLandingPage.tsx",
+          "operation": "create",
+          "description": "Implement the top-level /admin landing page that clearly indicates this is an admin-only area and provides navigation to verification review and user data viewing. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "summary": "Add admin UI flows to view core user data (Principal, profile name if set, verification status) via lookup and/or list within the admin area, and optionally surface it alongside verification review.",
+      "acceptanceCriteria": [
+        "Admin UI provides a way to retrieve and display a user’s core data: Principal, profile name (if set), and verification status.",
+        "If the requested user does not exist or has no profile/verification data, the UI shows clear English empty-state messaging rather than crashing.",
+        "All admin user-data reads are authorized on the backend so that non-admin callers receive an explicit English error (trap) and no data is returned.",
+        "The existing Admin Verification Review screen continues to function and can optionally display the additional user data alongside verification details."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminUsersPage.tsx",
+          "operation": "create",
+          "description": "Create an admin page under /admin/users that supports list and/or lookup of users and displays principal, profile name (if present), and verification status with clear English empty/error states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminUsers.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for admin user-data reads using existing backend capabilities (e.g., getAllUserInfo and/or getUserProfile + getVerificationStatus) and normalize unauthorized/empty results into UI-friendly states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminVerificationReviewPage.tsx",
+          "operation": "modify",
+          "description": "Extend the existing verification review UI to optionally show additional user core data (principal, profile name if set, verification status) alongside verification details; add robust English empty/error states when profile/verification data is missing."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminNav.tsx",
+          "operation": "modify",
+          "description": "Wire the new /admin/users page into the admin navigation so admins can reach user data viewing from anywhere in the admin area. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "summary": "Harden admin authorization UX by guarding all /admin routes using backend-verified admin status, handling unauthorized errors, and removing public direct-URL access patterns for document images in admin UI.",
+      "acceptanceCriteria": [
+        "Frontend treats admin status as advisory for UX only; backend authorization is the final authority for every admin capability (approve/reject, view verification data, view user data).",
+        "Any non-admin attempt to call admin-only backend methods results in a clear English unauthorized error message.",
+        "Admin routes in the frontend require the user to be signed in (Internet Identity) and then verify admin status before showing admin tooling.",
+        "Document images shown in the admin UI are only retrievable by authorized principals (admins; and, where applicable, the submitting user). If the current blob direct-URL approach would allow public access, replace it with an access-controlled fetch mechanism so unauthorized users cannot access document images by URL alone."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/AdminRouteGuard.tsx",
+          "operation": "modify",
+          "description": "Ensure the guard renders: (1) sign-in required state (English) when anonymous, (2) loading state while checking isCallerAdmin, and (3) access denied state (English) when not admin; only render admin tooling when authorized. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all /admin/* route components with AdminRouteGuard so admin authorization is consistently applied across admin landing, verification review, and user data pages."
+        },
+        {
+          "path": "frontend/src/pages/AdminVerificationReviewPage.tsx",
+          "operation": "modify",
+          "description": "Replace any document image rendering that uses ExternalBlob.getDirectURL() with an access-controlled fetch/render approach using ExternalBlob.getBytes() (e.g., create an in-memory object URL) and show clear English messaging when retrieval fails (including unauthorized)."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminVerification.ts",
+          "operation": "modify",
+          "description": "Harden frontend error handling patterns for admin-only queries/mutations by mapping unauthorized trap errors into clear, English UI-consumable messages (without relying on frontend state for authorization). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useExternalBlobObjectUrl.ts",
+          "operation": "create",
+          "description": "Add a small hook/util to convert an ExternalBlob to a revocable object URL via getBytes() for secure rendering in the admin UI, including error and loading state support. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

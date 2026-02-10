@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 11,
+  "summary": "Website to help people collect and donate money for social/social-help causes.",
+  "architectural_notes": [
+    "Need compliance-oriented identity verification (KYC) flow for donors and campaign owners (India-specific requirements).",
+    "Consider India tax-compliance support: store organization 80G/identification details for receipts, and track 10BD filing / 10BE issuance status and dates (app cannot generate 10BE; only track and deliver uploaded/provided documents).",
+    "KYC verification submissions must support mandatory document image uploads (Aadhaar + PAN or TIN) for both donors and organization/campaign owners; storage/handling of these sensitive images must be considered.",
+    "Strengthen admin authentication/authorization and isolate admin UI routes/views to prevent unauthorized access (high-security admin login requirement)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-authentication-so-users-can-sign-in-out-and-the-app-can-associate-campaigns-and-donations-with-an-authenticated-principal",
+      "title": "Implement Internet Identity authentication so users can sign in/out and the app can associate campaigns and donations with an authenticated Principal.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-public-fundraising-browsing-experience-a-homepage-that-lists-active-campaigns-with-key-info-title-cause-category-progress-toward-goal-amount-raised-plus-search-and-basic-filters",
+      "title": "Build the public fundraising browsing experience: a homepage that lists active campaigns with key info (title, cause/category, progress toward goal, amount raised), plus search and basic filters.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-campaign-detail-page-with-donation-flow-show-campaign-story-details-progress-donations-list-and-a-form-to-submit-a-donation-record",
+      "title": "Build the campaign detail page with donation flow: show campaign story/details, progress, donations list, and a form to submit a donation record.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-authenticated-user-features-a-start-a-fundraiser-flow-create-campaign-form-and-a-my-campaigns-area-to-view-campaigns-created-by-the-signed-in-user",
+      "title": "Build authenticated user features: a “Start a Fundraiser” flow (create campaign form) and a “My Campaigns” area to view campaigns created by the signed-in user.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-consistent-creative-visual-theme-for-a-social-help-fundraising-site-colors-typography-layout-components-and-apply-it-across-pages-using-tailwind-shadcn-components-avoid-a-blue-purple-dominant-palette",
+      "title": "Add a consistent, creative visual theme for a social-help fundraising site (colors, typography, layout, components) and apply it across pages using Tailwind + shadcn components; avoid a blue/purple-dominant palette.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-brand-hero-images-and-render-them-in-the-ui-as-local-static-assets-served-from-frontend-public-assets-generated-no-backend-image-routing",
+      "title": "Add generated static brand/hero images and render them in the UI as local static assets served from frontend/public/assets/generated (no backend image routing).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-frontend-ui-for-users-to-view-their-verification-status-and-submit-verification-details-required-by-the-app-s-india-policy-compliance-process-with-clear-english-copy-that-this-is-a-manual-verification-flow-no-automatic-government-verification",
+      "title": "Add frontend UI for users to view their verification status and submit verification details required by the app’s India-policy compliance process, with clear English copy that this is a manual verification flow (no automatic government verification).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-frontend-gating-so-that-unverified-users-are-guided-to-the-verification-flow-when-attempting-to-donate-or-start-a-fundraiser-and-show-backend-error-messages-gracefully-if-a-user-bypasses-ui-gating",
+      "title": "Add frontend gating so that unverified users are guided to the verification flow when attempting to donate or start a fundraiser, and show backend error messages gracefully if a user bypasses UI gating.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-only-frontend-view-to-review-verification-submissions-and-approve-reject-users-using-the-existing-admin-authorization-mechanism",
+      "title": "Add an admin-only frontend view to review verification submissions and approve/reject users, using the existing admin authorization mechanism.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-the-campaign-data-model-so-each-campaign-can-store-organization-contact-details-that-donors-can-use-to-directly-connect-with-the-donation-receiving-organization-for-grievance-contact-purposes-at-minimum-support-organization-name-contact-person-name-optional-email-optional-phone-optional-website-optional-and-postal-address-optional-ensure-existing-campaigns-continue-to-load-even-if-these-fields-are-missing",
+      "title": "Extend the campaign data model so each campaign can store organization contact details that donors can use to directly connect with the donation-receiving organization (for grievance/contact purposes). At minimum, support: organization name, contact person name (optional), email (optional), phone (optional), website (optional), and postal address (optional). Ensure existing campaigns continue to load even if these fields are missing.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-start-a-fundraiser-create-campaign-flow-to-collect-organization-contact-details-for-the-campaign-owner-and-require-at-least-one-direct-contact-method-email-or-phone-so-donors-have-a-way-to-connect-to-the-organization-use-clear-english-helper-text-that-the-information-will-be-visible-to-donors-for-grievance-contact-purposes",
+      "title": "Update the Start a Fundraiser (create campaign) flow to collect organization contact details for the campaign owner, and require at least one direct contact method (email or phone) so donors have a way to connect to the organization. Use clear English helper text that the information will be visible to donors for grievance/contact purposes.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-the-organization-section-to-the-campaign-detail-page-that-displays-the-campaign-s-organization-contact-details-only-showing-fields-that-were-provided-if-no-contact-details-are-available-show-a-clear-english-message-that-the-organization-has-not-provided-contact-details-yet",
+      "title": "Add a “Contact the Organization” section to the Campaign Detail page that displays the campaign’s organization contact details (only showing fields that were provided). If no contact details are available, show a clear English message that the organization has not provided contact details yet.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-in-app-donor-grievance-submission-flow-for-a-campaign-allow-a-signed-in-donor-to-submit-a-grievance-message-to-the-campaign-owner-with-a-subject-and-message-body-store-grievances-in-the-backend-and-allow-the-campaign-owner-and-admins-to-list-grievances-for-campaigns-they-own-including-the-submitter-principal-and-submission-timestamp-show-appropriate-english-errors-if-unauthorized-users-attempt-to-view-grievances",
+      "title": "Implement an in-app donor grievance submission flow for a campaign: allow a signed-in donor to submit a grievance/message to the campaign owner with a subject and message body. Store grievances in the backend and allow the campaign owner (and admins) to list grievances for campaigns they own, including the submitter principal and submission timestamp. Show appropriate English errors if unauthorized users attempt to view grievances.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-verification-submission-ui-so-authenticated-users-must-upload-an-aadhaar-card-photo-and-a-pan-or-tin-card-photo-before-they-can-submit-verification-show-clear-english-helper-text-that-uploads-are-required-for-manual-review",
+      "title": "Update the Verification submission UI so authenticated users must upload an Aadhaar card photo and a PAN-or-TIN card photo before they can submit verification; show clear English helper text that uploads are required for manual review.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-review-capability-to-view-the-submitted-aadhaar-and-pan-tin-photos-for-a-user-s-verification-submission-and-display-them-in-the-admin-verification-review-page-when-available",
+      "title": "Add an admin-review capability to view the submitted Aadhaar and PAN/TIN photos for a user’s verification submission, and display them in the Admin Verification Review page when available.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-admin-section-in-the-frontend-an-admin-only-area-under-an-admin-route-namespace-that-is-visually-and-navigationally-separated-from-the-normal-user-experience-and-that-contains-the-existing-verification-review-tooling",
+      "title": "Create a dedicated Admin section in the frontend (an admin-only area under an `/admin` route namespace) that is visually and navigationally separated from the normal user experience and that contains the existing verification review tooling.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-the-admin-section-to-allow-admins-to-view-user-data-at-minimum-the-user-s-principal-user-profile-if-present-and-verification-status-from-within-the-admin-ui-using-a-lookup-flow-and-or-a-list-flow",
+      "title": "Extend the Admin section to allow admins to view user data (at minimum: the user’s Principal, user profile if present, and verification status) from within the admin UI, using a lookup flow and/or a list flow.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-harden-admin-authentication-authorization-so-admin-privileges-are-determined-only-by-backend-authorization-never-by-frontend-state-and-ensure-all-admin-actions-and-sensitive-reads-verification-data-document-access-user-data-endpoints-are-protected-end-to-end",
+      "title": "Harden admin authentication/authorization so admin privileges are determined only by backend authorization (never by frontend state), and ensure all admin actions and sensitive reads (verification data, document access, user data endpoints) are protected end-to-end.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website that enables people to collect (fundraise) and donate money for social help.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create backend data models and APIs for fundraising campaigns, including create campaign, list campaigns, get campaign by id, and list campaigns created by the current user.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create backend data models and APIs for donations to a campaign, including add donation and list donations for a campaign, and maintain campaign totals based on recorded donations.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add identity/KYC verification for donors and fundraisers aligned with Indian government policies for giving and receiving donation money.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add a user verification (KYC) data model in the Motoko backend to track whether a Principal is allowed to donate and/or create fundraising campaigns, including verification status and audit metadata.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement backend APIs to submit verification information and to allow an admin to approve or reject verification submissions, without calling any external KYC/identity providers.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Enforce verification checks in the backend so that only verified users can create campaigns and donate (i.e., giving and receiving donations is restricted based on verification status).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add donation receipt generation and delivery to donors (India-friendly receipt format) on behalf of the donation-receiving organization, including required organization compliance fields.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add compliance workflow to require/track that donation-receiving organizations file Form 10BD and provide Form 10BE to donors within the government-required timeframe (status tracking/reminders/attestation).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add a donor grievance/contact section so donors can directly connect with the donation-receiving organization from within the app.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Require mandatory upload of Aadhaar card photo and PAN card (or TIN card) photo for both organizations (campaign owners) and donors as part of the verification (KYC) submission flow.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Extend the backend verification (KYC) data model so every verification submission includes mandatory Aadhaar card photo and mandatory PAN-or-TIN card photo, and enforce these requirements in `submitVerification` for all users (donors and campaign owners).",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Create a separate high-security admin section for reviewing/verifying user documents and viewing user data, with strong admin authentication/authorization so unauthorized users cannot access admin capabilities.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "PARAM SEWA",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

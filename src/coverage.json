@@ -1,0 +1,102 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T10:56:42.370Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-22",
+        "summary": "Create a dedicated Admin section in the frontend (an admin-only area under an `/admin` route namespace) that is visually and navigationally separated from the normal user experience and that contains the existing verification review tooling.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/layout/Header.tsx",
+          "frontend/src/components/admin/AdminLayout.tsx",
+          "frontend/src/components/admin/AdminNav.tsx",
+          "frontend/src/components/admin/AdminRouteGuard.tsx",
+          "frontend/src/components/admin/AccessDenied.tsx",
+          "frontend/src/pages/AdminLandingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/layout/Header.tsx",
+          "frontend/src/components/admin/AdminLayout.tsx",
+          "frontend/src/components/admin/AdminNav.tsx",
+          "frontend/src/components/admin/AdminRouteGuard.tsx",
+          "frontend/src/components/admin/AccessDenied.tsx",
+          "frontend/src/pages/AdminLandingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-23",
+        "summary": "Extend the Admin section to allow admins to view user data (at minimum: the user’s Principal, user profile if present, and verification status) from within the admin UI, using a lookup flow and/or a list flow.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminUsersPage.tsx",
+          "frontend/src/hooks/useAdminUsers.ts",
+          "frontend/src/pages/AdminVerificationReviewPage.tsx",
+          "frontend/src/components/admin/AdminNav.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminUsersPage.tsx",
+          "frontend/src/hooks/useAdminUsers.ts",
+          "frontend/src/pages/AdminVerificationReviewPage.tsx",
+          "frontend/src/components/admin/AdminNav.tsx"
+        ]
+      },
+      {
+        "id": "REQ-24",
+        "summary": "Harden admin authentication/authorization so admin privileges are determined only by backend authorization (never by frontend state), and ensure all admin actions and sensitive reads (verification data, document access, user data endpoints) are protected end-to-end.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/admin/AdminRouteGuard.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/AdminVerificationReviewPage.tsx",
+          "frontend/src/hooks/useAdminVerification.ts",
+          "frontend/src/hooks/useExternalBlobObjectUrl.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/admin/AdminRouteGuard.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/AdminVerificationReviewPage.tsx",
+          "frontend/src/hooks/useAdminVerification.ts",
+          "frontend/src/hooks/useExternalBlobObjectUrl.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/admin/AccessDenied.tsx",
+    "frontend/src/components/admin/AdminLayout.tsx",
+    "frontend/src/components/admin/AdminNav.tsx",
+    "frontend/src/components/admin/AdminRouteGuard.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useAdminUsers.ts",
+    "frontend/src/hooks/useAdminVerification.ts",
+    "frontend/src/hooks/useExternalBlobObjectUrl.ts",
+    "frontend/src/pages/AdminLandingPage.tsx",
+    "frontend/src/pages/AdminUsersPage.tsx",
+    "frontend/src/pages/AdminVerificationReviewPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

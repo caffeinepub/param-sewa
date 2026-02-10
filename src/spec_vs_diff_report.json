@@ -1,0 +1,74 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T10:56:42.366Z",
+  "summary": "Diff implements an admin-only /admin section with guarded routes, a separate admin layout/nav, and adds an admin users page + hooks to fetch user info. It also changes how document images are rendered in the admin verification UI via an object-URL created from bytes. Some backend authorization details and empty-state handling are not verifiable from the truncated backend diff. There are also apparent unrequested additions (migration scaffold and user-approval-related UI/data).",
+  "missing_requirements": [
+    {
+      "id": "REQ-23",
+      "requirement": "All admin user-data reads are authorized on the backend so that non-admin callers receive an explicit English error (trap) and no data is returned.",
+      "reason": "Frontend hooks anticipate an 'Unauthorized' backend error message, but the diff summary does not show the backend implementations of getAllUserInfo/getUserProfile or their authorization/trap behavior (backend/main.mo is truncated before method definitions).",
+      "evidence": [
+        "backend/main.mo (truncated)",
+        "frontend/src/hooks/useAdminUsers.ts"
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "requirement": "If the requested user does not exist or has no profile/verification data, the UI shows clear English empty-state messaging rather than crashing.",
+      "reason": "AdminVerificationReviewPage and AdminUsersPage are truncated; while loading/error states are present, the diff summary does not show explicit empty-state UI when a lookup returns null/missing data (e.g., no profile, no verification data, or unknown principal).",
+      "evidence": [
+        "frontend/src/pages/AdminVerificationReviewPage.tsx (truncated)",
+        "frontend/src/pages/AdminUsersPage.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "requirement": "Any non-admin attempt to call admin-only backend methods results in a clear English unauthorized error message.",
+      "reason": "Frontend code checks for 'Unauthorized' substrings, but the backend methods and their exact trap/error messages are not visible in the truncated backend diff, so this cannot be verified from provided evidence.",
+      "evidence": [
+        "backend/main.mo (truncated)",
+        "frontend/src/hooks/useAdminVerification.ts (truncated)",
+        "frontend/src/hooks/useAdminUsers.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User approval status surfaced in Admin 'User Management' (UserInfo includes approvalStatus; AdminLandingPage mentions approval status).",
+      "reason": "REQ-23 requires viewing Principal/profile/verification status at minimum; approval status is not requested in the BuildRequest.",
+      "evidence": [
+        "backend/main.mo (shows public type UserInfo with approvalStatus)",
+        "frontend/src/pages/AdminLandingPage.tsx (description mentions approval status)",
+        "frontend/src/pages/AdminUsersPage.tsx (uses getApprovalBadge / approval status UI - truncated)"
+      ]
+    },
+    {
+      "description": "Added backend migration module even though the migration shown is a no-op (NewActor = OldActor; run returns old) and unrelated postupgrade seeding appears to be added.",
+      "reason": "BuildRequest allows adding backend/migration.mo only if state shape must be upgraded; the added migration file does not show a state-shape change. Additionally, backend/main.mo shows a postupgrade that appears to add a 'system user' verification record, which is not requested.",
+      "evidence": [
+        "backend/migration.mo",
+        "backend/main.mo (truncated; system func postupgrade() shows adding a systemUser verification record)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/admin/AccessDenied.tsx",
+    "frontend/src/components/admin/AdminLayout.tsx",
+    "frontend/src/components/admin/AdminNav.tsx",
+    "frontend/src/components/admin/AdminRouteGuard.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/hooks/useAdminUsers.ts",
+    "frontend/src/hooks/useAdminVerification.ts",
+    "frontend/src/hooks/useExternalBlobObjectUrl.ts",
+    "frontend/src/pages/AdminLandingPage.tsx",
+    "frontend/src/pages/AdminUsersPage.tsx",
+    "frontend/src/pages/AdminVerificationReviewPage.tsx",
+    "project_state.json"
+  ]
+}

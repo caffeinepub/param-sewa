@@ -1,0 +1,81 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-dedicated-admin-section-in-the-frontend-an-admin-only-area-under-an-admin-route-namespace-that-is-visually-and-navigationally-separated-from-the-normal-user-experience-and-that-contains-the-existing-verification-review-tooling",
+      "featureTitle": "Create a dedicated Admin section in the frontend (an admin-only area under an `/admin` route namespace) that is visually and navigationally separated from the normal user experience and that contains the existing verification review tooling.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/AccessDenied.tsx",
+        "frontend/src/components/admin/AdminLayout.tsx",
+        "frontend/src/components/admin/AdminNav.tsx",
+        "frontend/src/components/admin/AdminRouteGuard.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/pages/AdminLandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "user-approval@3.0.0"
+      ],
+      "testIds": [
+        "REQ-22"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-extend-the-admin-section-to-allow-admins-to-view-user-data-at-minimum-the-user-s-principal-user-profile-if-present-and-verification-status-from-within-the-admin-ui-using-a-lookup-flow-and-or-a-list-flow",
+      "featureTitle": "Extend the Admin section to allow admins to view user data (at minimum: the user’s Principal, user profile if present, and verification status) from within the admin UI, using a lookup flow and/or a list flow.",
+      "files": [
+        "frontend/src/components/admin/AdminNav.tsx",
+        "frontend/src/hooks/useAdminUsers.ts",
+        "frontend/src/pages/AdminUsersPage.tsx",
+        "frontend/src/pages/AdminVerificationReviewPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "user-approval@3.0.0"
+      ],
+      "testIds": [
+        "REQ-23"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-harden-admin-authentication-authorization-so-admin-privileges-are-determined-only-by-backend-authorization-never-by-frontend-state-and-ensure-all-admin-actions-and-sensitive-reads-verification-data-document-access-user-data-endpoints-are-protected-end-to-end",
+      "featureTitle": "Harden admin authentication/authorization so admin privileges are determined only by backend authorization (never by frontend state), and ensure all admin actions and sensitive reads (verification data, document access, user data endpoints) are protected end-to-end.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/AdminRouteGuard.tsx",
+        "frontend/src/hooks/useAdminVerification.ts",
+        "frontend/src/hooks/useExternalBlobObjectUrl.ts",
+        "frontend/src/pages/AdminVerificationReviewPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "user-approval@3.0.0"
+      ],
+      "testIds": [
+        "REQ-24"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
